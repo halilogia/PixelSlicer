@@ -959,47 +959,52 @@ function App() {
       <header className="header">
         <div className="header__brand">
           <img src={logoImg} alt="PixelSlicer" className="header__logo" />
-          <div>
+          <div className="header__brand-text">
             <h1 className="header__title">Pixel<span>Slicer</span></h1>
             <p className="header__subtitle">{t('appSubtitle')}</p>
           </div>
         </div>
         <div className="header__actions">
-          <label className="btn btn--success">
-            <i className="fa-solid fa-pen-nib" aria-hidden="true"></i> {t('uploadGif')}
-            <input type="file" accept="image/gif" className="file-input" onChange={handleGifUpload} />
+          <label className="btn btn--success header__cta--ghost" title={t('uploadGif')}>
+            <i className="fa-solid fa-film" aria-hidden="true"></i>
+            <span className="btn__label">{t('uploadGif')}</span>
+            <input type="file" accept="image/gif" className="file-input" aria-label={t('uploadGif')} onChange={handleGifUpload} />
           </label>
           <label className="btn btn--primary">
-            <i className="fa-solid fa-pen-nib" aria-hidden="true"></i> {t('uploadImage')}
-            <input type="file" accept="image/*" className="file-input" data-testid="image-upload-input" onChange={handleImageUpload} multiple />
+            <i className="fa-solid fa-image" aria-hidden="true"></i>
+            <span className="btn__label">{t('uploadImage')}</span>
+            <input type="file" accept="image/*" className="file-input" aria-label={t('uploadImage')} data-testid="image-upload-input" onChange={handleImageUpload} multiple />
           </label>
-          <button
-            className="btn btn--secondary icon-btn"
-            aria-label={t('theme')}
-            data-testid="theme-toggle"
-            onClick={handleToggleTheme}
-            title={t('theme')}
-          >
-            <i
-              className={theme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun'}
-              aria-hidden="true"
-            ></i>
-          </button>
-          <button
-            className="btn btn--secondary settings-btn"
+          <div className="header__tools">
+            <button
+              className="btn"
+              aria-label={t('theme')}
+              data-testid="theme-toggle"
+              onClick={handleToggleTheme}
+              title={t('theme')}
+            >
+              <i
+                className={theme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun'}
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button
+              className="btn icon-btn settings-btn"
               aria-label={t('settings')}
-            onClick={() => setShowSettings(true)}
-            title={t('settings')}
-          >
-            <i className="fa-solid fa-gear" aria-hidden="true"></i>
-          </button>
-          <button
-            className={`btn ${showVideoUploader ? 'btn--active' : 'btn--secondary'}`}
-            onClick={() => setShowVideoUploader(!showVideoUploader)}
-            title={t('uploadVideos')}
-          >
-            <i className="fa-solid fa-video" aria-hidden="true"></i>
-          </button>
+              onClick={() => setShowSettings(true)}
+              title={t('settings')}
+            >
+              <i className="fa-solid fa-gear" aria-hidden="true"></i>
+            </button>
+            <button
+              className={`btn ${showVideoUploader ? 'btn--active' : ''}`}
+              aria-label={t('uploadVideos')}
+              onClick={() => setShowVideoUploader(!showVideoUploader)}
+              title={t('uploadVideos')}
+            >
+              <i className="fa-solid fa-video" aria-hidden="true"></i>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -1071,14 +1076,13 @@ function App() {
             </div>
 
             {/* Fine Tune */}
-            <div className="sidebar__section" style={{ marginTop: '12px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                <h4 style={{ fontSize: '11px', fontWeight: 700, color: 'var(--accent-orange)', textTransform: 'uppercase' }}>
-                  <i className="fa-solid fa-ruler-combined"></i> {t('fineTune')}
+            <div className="sidebar__section sidebar__section--inset">
+              <div className="sidebar__row">
+                <h4 className="sidebar__subtitle sidebar__subtitle--orange">
+                  <i className="fa-solid fa-ruler-combined" aria-hidden="true"></i> {t('fineTune')}
                 </h4>
                 <button
-                  className="btn btn--secondary"
-                  style={{ padding: '4px 8px', fontSize: '10px' }}
+                  className="btn btn--secondary btn--compact"
                   onClick={() => viewModel.resetFineTune()}
                 >
                   <i className="fa-solid fa-pen-nib" aria-hidden="true"></i> {t('reset')}
@@ -1131,8 +1135,8 @@ function App() {
 
           {/* Preview */}
           <div className="sidebar__section">
-            <h3 className="sidebar__title">
-              <i className="fa-solid fa-play" style={{ color: '#9ece6a' }}></i> {t('preview')}
+            <h3 className="sidebar__title sidebar__title--green">
+              <i className="fa-solid fa-play" aria-hidden="true"></i> {t('preview')}
             </h3>
             <div className="preview-container canvas-bg">
               <canvas ref={previewCanvasRef}></canvas>
@@ -1143,7 +1147,7 @@ function App() {
               )}
             </div>
             <div className="preview-controls">
-              <button className="btn btn--secondary" style={{ padding: '4px 8px' }} aria-label={t('zoomOut')} onClick={() => {
+              <button className="btn btn--secondary btn--compact" aria-label={t('zoomOut')} onClick={() => {
                 const newZoom = state.previewZoom === -1 ? 0.5 : Math.max(0.1, state.previewZoom - 0.1);
                 viewModel.setPreviewZoom(newZoom);
               }}>
@@ -1163,13 +1167,13 @@ function App() {
               >
                 <i className={`fa-solid ${state.isPlaying ? 'fa-pause' : 'fa-play'}`} aria-hidden="true"></i>
               </button>
-              <button className="btn btn--secondary" style={{ padding: '4px 8px' }} aria-label={t('zoomIn')} onClick={() => {
+              <button className="btn btn--secondary btn--compact" aria-label={t('zoomIn')} onClick={() => {
                 const newZoom = state.previewZoom === -1 ? 0.5 : state.previewZoom + 0.1;
                 viewModel.setPreviewZoom(newZoom);
               }}>
                 <i className="fa-solid fa-plus" aria-hidden="true"></i>
               </button>
-              <button className="btn btn--secondary" style={{ padding: '4px 8px' }} onClick={() => viewModel.setPreviewZoom(-1)}>
+              <button className="btn btn--secondary btn--compact" onClick={() => viewModel.setPreviewZoom(-1)}>
                 {t('fit')}
               </button>
             </div>
@@ -1182,33 +1186,30 @@ function App() {
                 value={state.fps}
                 onChange={(e) => viewModel.setFps(parseInt(e.target.value))}
               />
-              <div style={{ textAlign: 'center', fontSize: '12px', color: '#7aa2f7' }}>
-                {state.fps} FPS
-              </div>
+              <div className="speed-readout">{state.fps} FPS</div>
             </div>
           </div>
 
           {/* Export */}
           {/* Effects / Remove Background */}
           <div className="sidebar__section">
-            <h3 className="sidebar__title">
-              <i className="fa-solid fa-wand-magic-sparkles" style={{ color: '#ff9e64' }}></i> {t('effects')}
+            <h3 className="sidebar__title sidebar__title--orange">
+              <i className="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> {t('effects')}
             </h3>
             
             <div className="form-group" style={{ marginBottom: '12px' }}>
-              <label style={{ display: 'flex', alignItems: 'center', cursor: 'pointer', fontSize: '12px' }}>
+              <label className="checkbox-row">
                 <input 
                   type="checkbox" 
                   checked={state.removeBackground}
                   onChange={() => viewModel.toggleRemoveBackground()}
-                  style={{ marginRight: '8px' }}
                 />
                 {t('removeBackgroundColor')}
               </label>
             </div>
 
             {state.removeBackground && (
-              <div className="effects-controls" style={{ padding: '8px', backgroundColor: 'var(--bg-lighter)', borderRadius: '4px' }}>
+              <div className="effects-controls">
                 <div className="form-group" style={{ marginBottom: '8px' }}>
                   <label className="form-label">{t('removeColor')}</label>
                   <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
@@ -1228,7 +1229,7 @@ function App() {
                       <div style={{ 
                         width: '100%', height: '100%', 
                         backgroundColor: `rgb(${state.removeBgColor.r}, ${state.removeBgColor.g}, ${state.removeBgColor.b})`,
-                        borderRadius: '4px', border: '2px solid var(--border-color)'
+                        borderRadius: '4px', border: '1px solid var(--border-default)'
                       }} />
                     </div>
                     
@@ -1266,8 +1267,8 @@ function App() {
 
           {/* Atlas Packer & Pivot */}
           <div className="sidebar__section">
-            <h3 className="sidebar__title">
-              <i className="fa-solid fa-cubes" style={{ color: '#bb9af7' }}></i> {t('atlasPacker')}
+            <h3 className="sidebar__title sidebar__title--purple">
+              <i className="fa-solid fa-cubes" aria-hidden="true"></i> {t('atlasPacker')}
             </h3>
 
             <div className="form-group">
@@ -1308,12 +1309,11 @@ function App() {
             )}
 
             <div className="form-group" style={{ marginTop: '12px' }}>
-              <label style={{ display: 'flex', alignItems: 'center', cursor: 'pointer', fontSize: '12px' }}>
+              <label className="checkbox-row">
                 <input
                   type="checkbox"
                   checked={state.atlasTrim}
                   onChange={(e) => viewModel.setAtlasTrim(e.target.checked)}
-                  style={{ marginRight: '8px' }}
                 />
                 {t('atlasAutoTrim')}
               </label>
@@ -1337,12 +1337,12 @@ function App() {
 
             <button
               className="btn btn--primary"
-              style={{ width: '100%', marginTop: '8px', backgroundColor: '#bb9af7', color: '#1a1b26' }}
+              style={{ width: '100%', marginTop: '8px' }}
               onClick={() => setShowAtlas(true)}
               disabled={!state.image}
               data-testid="atlas-open"
             >
-              <i className="fa-solid fa-pen-nib" aria-hidden="true"></i> {t('atlasOpen')}
+              <i className="fa-solid fa-layer-group" aria-hidden="true"></i> {t('atlasOpen')}
             </button>
           </div>
 
@@ -1442,19 +1442,19 @@ function App() {
             </button>
             <button
               className="btn btn--success"
-              style={{ width: '100%', marginBottom: '8px', backgroundColor: '#9ece6a', color: '#1a1b26' }}
+              style={{ width: '100%', marginBottom: '8px' }}
               onClick={handleExportGif}
               disabled={!state.image}
             >
-              <i className="fa-solid fa-pen-nib" aria-hidden="true"></i> {t('downloadGif')}
+              <i className="fa-solid fa-film" aria-hidden="true"></i> {t('downloadGif')}
             </button>
             <button
-              className="btn btn--secondary"
-              style={{ width: '100%', backgroundColor: '#bb9af7', color: '#1a1b26' }}
+              className="btn btn--purple"
+              style={{ width: '100%' }}
               onClick={handleExportZip}
               disabled={!state.image}
             >
-              <i className="fa-solid fa-pen-nib" aria-hidden="true"></i> {t('downloadZip')}
+              <i className="fa-solid fa-file-zipper" aria-hidden="true"></i> {t('downloadZip')}
             </button>
           </div>
         </aside>
@@ -1486,7 +1486,7 @@ function App() {
                   style={{ width: `${extractionProgress}%` }}
                 />
               </div>
-              <p style={{ textAlign: 'center', fontSize: '12px', color: '#7aa2f7' }}>
+              <p>
                 {t('extractingFrames').replace('{progress}', extractionProgress.toString())}
               </p>
             </div>
@@ -1510,9 +1510,19 @@ function App() {
           >
             {!state.isImageLoaded && videoFrames.length === 0 && (
               <div className="welcome">
-                <i className="fa-solid fa-cloud-arrow-up welcome__icon"></i>
-                <h2 className="welcome__title">{t('welcomeTitle')}</h2>
-                <p className="welcome__text">{t('welcomeText')}</p>
+                <div className="welcome__card">
+                  <div className="welcome__icon-wrap">
+                    <i className="fa-solid fa-cloud-arrow-up welcome__icon" aria-hidden="true"></i>
+                  </div>
+                  <h2 className="welcome__title">{t('welcomeTitle')}</h2>
+                  <p className="welcome__text">{t('welcomeText')}</p>
+                  <div className="welcome__formats" aria-hidden="true">
+                    <span>PNG</span>
+                    <span>JPG</span>
+                    <span>WEBP</span>
+                    <span>GIF</span>
+                  </div>
+                </div>
               </div>
             )}
             <canvas
@@ -1547,7 +1557,7 @@ function App() {
           <div className="modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal__header">
               <h3 className="modal__title">
-                <i className="fa-solid fa-pen-nib" aria-hidden="true"></i> {t('settings')}
+                <i className="fa-solid fa-gear" aria-hidden="true"></i> {t('settings')}
               </h3>
               <button className="modal__close" onClick={() => setShowSettings(false)} aria-label={t('close')}>
                 <i className="fa-solid fa-xmark"></i>

@@ -75,7 +75,7 @@ const GallerySection: React.FC<GallerySectionProps> = ({ viewModel }) => {
 
   if (!isImageLoaded || frames.length === 0) {
     return (
-      <div className="gallery" id="framesGallery">
+      <div className="gallery gallery--empty" id="framesGallery">
         <p className="gallery-empty">{t('galleryEmpty')}</p>
       </div>
     );

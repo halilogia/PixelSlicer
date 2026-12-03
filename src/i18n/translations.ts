@@ -84,6 +84,7 @@ export const translations = {
     // Frame Gallery
     noFrames: 'Henüz kare oluşturulmadı.',
     toggleFrame: 'Kareyi aç/kapat',
+    downloadFrame: 'Kareyi indir',
 
     // Settings Modal
     language: 'Dil',
@@ -255,6 +256,7 @@ export const translations = {
     // Frame Gallery
     noFrames: 'No frames created yet.',
     toggleFrame: 'Toggle frame on/off',
+    downloadFrame: 'Download frame',
 
     // Settings Modal
     language: 'Language',

@@ -4,7 +4,46 @@ All notable changes to the PixelSlicer project will be documented in this file.
 
 ## [Unreleased]
 
+A visual pass, not a behaviour change: the editor keeps the same DOM, the same
+shortcuts and the same 420 unit tests, but the chrome now reads as a tool
+instead of a prototype.
+
+### Added
 - **CI autofix (`.github/workflows/ci-autofix.yml`):** when CI fails on a push, Claude reproduces the failure, fixes the root cause with a test and opens a PR from `ci-autofix/<sha>`. It never pushes to the default branch and may not skip tests, loosen checks or add suppression comments. Needs the `CLAUDE_CODE_OAUTH_TOKEN` secret; without it the job skips.
+
+### Changed
+- **Token layer**: sunken wells (`--bg-sunken`), theme-aware accent washes,
+  focus rings, a 4/8/12 radius scale and layered shadows replace the ad-hoc
+  hex values. Section cards, buttons, inputs, sliders, modals and scrollbars
+  all read from them, so the light theme flips with the same rules.
+- **Header**: 42px logo tile, tighter brand lockup, a single filled primary
+  CTA, the GIF action demoted to an accent wash, and the theme/settings/video
+  icon-only controls grouped into one sunken pill.
+- **Sidebar**: section titles are uppercase mono-spaced labels with the accent
+  only on the icon; the nested fine-tune group is a sunken well; slider
+  tracks, number spinners and checkboxes got theme-aware states.
+- **Canvas**: dot-grid workspace behind the checkerboard, a rounded frame with
+  a hairline ring, and a proper empty state card (icon tile, copy, format
+  chips) instead of a bare icon.
+- **Gallery**: 80px tiles with a lift on hover, an accent selection ring, a
+  mono index badge and overlay actions; an empty gallery collapses from 160px
+  to a 64px hint bar, so the workspace no longer ends in a void.
+- **Phone layout** (≤700px): the header wraps to two rows, the workspace
+  stacks (full-width sidebar, canvas below) and the zoom pill pins inside the
+  canvas area. No horizontal overflow at 390px.
+- `DESIGN.md` documents the new header cluster, empty-gallery rule, phone
+  layout and the sunken/hairline tokens.
+
+### Fixed
+- `--bg-lighter`, `--border-color` and `--shadow-xl` were referenced but never
+  defined, so the effects panel and the sidebar silently fell back to browser
+  defaults; the legacy names now alias the live tokens.
+- Frame tiles carried inline hex and a second selection class; the styles are
+  now in CSS and inactive/selected states use the single `--accent-*` set.
+- The frame toggle and download buttons had hardcoded Turkish titles; both are
+  translated and expose `aria-pressed` / accessible names.
+- The GIF upload's accessible name survived the icon-only phone variant via an
+  explicit `aria-label` on the file input.
 
 ## [3.0.0] - 2026-09-27
 

@@ -4,6 +4,7 @@
 import React, { memo, useCallback } from 'react';
 import type { Frame } from '../domain/FrameLogic';
 import type { AtlasSourceImage } from '../infrastructure/atlas/AtlasRenderer';
+import { useI18n } from '@/i18n/useI18n';
 
 interface FrameThumbnailProps {
   frame: Frame;
@@ -45,6 +46,8 @@ const FrameThumbnail: React.FC<FrameThumbnailProps> = ({
   onPreview,
   onDownload,
 }) => {
+  const { t } = useI18n();
+
   const handleToggle = useCallback((e: React.MouseEvent) => {
     e.stopPropagation();
     onToggle(index);
@@ -84,120 +87,39 @@ const FrameThumbnail: React.FC<FrameThumbnailProps> = ({
 
   return (
     <div
-      className={`frame-item ${!frame.isActive ? 'frame-item--disabled' : ''} ${isSelected ? 'frame-item--selected' : ''}`}
-      style={{
-        position: 'relative',
-        border: isSelected ? '2px solid #7aa2f7' : undefined,
-      }}
+      className={`frame-item ${!frame.isActive ? 'frame-item--disabled' : ''} ${isSelected ? 'frame-item--active' : ''}`}
     >
       {/* Frame Image - Click to preview */}
-      <div 
-        className="frame-item__img-wrapper"
-        onClick={handlePreview}
-        style={{
-          cursor: 'pointer',
-          width: '100%',
-          height: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          overflow: 'hidden',
-          borderRadius: '4px',
-        }}
-      >
+      <div className="frame-item__img-wrapper" onClick={handlePreview}>
         {renderImage()}
       </div>
 
       {/* Frame Index Badge */}
-      <div
-        className="frame-item__badge"
-        style={{
-          position: 'absolute',
-          top: '4px',
-          left: '4px',
-          backgroundColor: 'rgba(26, 27, 38, 0.8)',
-          color: frame.isActive ? '#9ece6a' : '#f43f5e',
-          padding: '2px 6px',
-          borderRadius: '3px',
-          fontSize: '10px',
-          fontWeight: 'bold',
-          pointerEvents: 'none',
-        }}
-      >
-        {index + 1}
-      </div>
+      <div className="frame-item__badge">{index + 1}</div>
 
       {/* Toggle Button */}
       <button
         className={`frame-item__toggle ${!frame.isActive ? 'frame-item__toggle--off' : ''}`}
         onClick={handleToggle}
-        title={frame.isActive ? 'Kapat' : 'Aç'}
-        style={{
-          position: 'absolute',
-          top: '4px',
-          right: '24px',
-          backgroundColor: 'rgba(26, 27, 38, 0.8)',
-          border: 'none',
-          borderRadius: '3px',
-          padding: '4px',
-          cursor: 'pointer',
-          color: frame.isActive ? '#7aa2f7' : '#565f89',
-          transition: 'color 0.15s ease',
-          width: '20px',
-          height: '20px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
+        title={t('toggleFrame')}
+        aria-label={t('toggleFrame')}
+        aria-pressed={frame.isActive}
       >
-        <i className={`fa-solid ${frame.isActive ? 'fa-eye-slash' : 'fa-eye'}`} style={{ fontSize: '12px' }} />
+        <i className={`fa-solid ${frame.isActive ? 'fa-eye-slash' : 'fa-eye'}`} aria-hidden="true" />
       </button>
 
       {/* Download Button */}
       <button
         className="frame-item__download"
         onClick={handleDownload}
-        title="İndir"
-        style={{
-          position: 'absolute',
-          top: '4px',
-          right: '4px',
-          backgroundColor: 'rgba(26, 27, 38, 0.8)',
-          border: 'none',
-          borderRadius: '3px',
-          padding: '4px',
-          cursor: 'pointer',
-          color: '#7aa2f7',
-          transition: 'color 0.15s ease',
-          width: '20px',
-          height: '20px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
+        title={t('downloadFrame')}
+        aria-label={t('downloadFrame')}
       >
-        <i className="fa-solid fa-download" style={{ fontSize: '12px' }} />
+        <i className="fa-solid fa-download" aria-hidden="true" />
       </button>
 
       {/* Size Info */}
-      <div
-        className="frame-item__info"
-        style={{
-          position: 'absolute',
-          bottom: '4px',
-          left: '4px',
-          right: '4px',
-          backgroundColor: 'rgba(26, 27, 38, 0.8)',
-          color: '#565f89',
-          padding: '2px 4px',
-          borderRadius: '3px',
-          fontSize: '9px',
-          textAlign: 'center',
-          pointerEvents: 'none',
-          opacity: 0,
-          transition: 'opacity 0.15s ease',
-        }}
-      >
+      <div className="frame-item__info">
         {frame.w}×{frame.h}
       </div>
     </div>

@@ -138,8 +138,14 @@
 
 .atlas__export {
   width: 100%;
-  background-color: var(--accent-green);
-  color: var(--bg-secondary);
+  background: var(--accent-green-soft);
+  border: 1px solid rgba(158, 206, 106, 0.32);
+  color: var(--accent-green);
+}
+
+.atlas__export:hover:not(:disabled) {
+  background: rgba(158, 206, 106, 0.22);
+  border-color: rgba(158, 206, 106, 0.48);
 }
 
 .atlas__export:disabled {

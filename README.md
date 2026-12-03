@@ -103,3 +103,5 @@ Bu proje **GNU General Public License v3.0 (GPLv3)** ile lisanslanmıştır. Öz
 > **Geliştirici Notu**: Bu araç, oyun geliştirme süreçlerindeki "Animation Hell" (Animasyon Cehennemi) sürecini hafifletmek amacıyla yapılmıştır. 🎮
 
 
+
+- [DESIGN.md](DESIGN.md) — Görsel tasarım sistemi ve bileşen spesifikasyonu
